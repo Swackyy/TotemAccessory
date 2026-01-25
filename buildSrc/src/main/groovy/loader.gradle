@@ -1,0 +1,121 @@
+plugins {
+    id "common"
+    id "java"
+    id "me.modmuss50.mod-publish-plugin"
+}
+
+configurations {
+    "commonJava" {
+        canBeResolved = true
+    }
+
+    "commonResources" {
+        canBeResolved = true
+    }
+}
+
+java {
+    withSourcesJar()
+}
+
+dependencies {
+    compileOnly(project(":loader:common")) {
+        capabilities {
+            requireCapability "${group}:${modId}"
+        }
+    }
+
+    commonJava project(path: ":loader:common", configuration: "commonJava")
+    commonResources project(path: ":loader:common", configuration: "commonResources")
+}
+
+processResources {
+    var replaceProperties = [
+            javaV                                : javaV,
+            mcV                                  : mcV,
+            loaderFabricVRange                   : loaderFabricVRange,
+            loaderForgeVRange                    : loaderForgeVRange,
+            loaderNeoVRange                      : loaderNeoVRange,
+            loaderFabricOhmegaVRange             : loaderFabricOhmegaVRange,
+            ohmegaVRange                         : ohmegaVRange,
+            loaderForgeV                         : loaderForgeV,
+            loaderNeoV                           : loaderNeoV,
+            modV                                 : modV,
+            license                              : license,
+            modName                              : modNameDisplay,
+            modId                                : modId,
+            modAuthors                           : modAuthorsDisplay,
+            gitUrl                               : gitUrl,
+            curseUrl                             : curseUrl,
+            discordUrl                           : discordUrl,
+            modrinthUrl                          : modrinthUrl,
+            modDesc                              : modDesc,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(["META-INF/mods.toml", "META-INF/neoforge.mods.toml", "fabric.mod.json"]) {
+        expand replaceProperties
+    }
+
+    from configurations.commonResources
+}
+
+jar {
+    from configurations.commonResources
+    setDuplicatesStrategy DuplicatesStrategy.EXCLUDE
+}
+
+tasks.named("sourcesJar") {
+    from project(":loader:common").sourceSets.main.allSource
+    exclude "META-INF/accesstransformer.cfg"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    source configurations.commonJava
+}
+
+tasks.withType(Copy).configureEach {
+    setDuplicatesStrategy DuplicatesStrategy.EXCLUDE
+}
+
+if (rootProject.file("secrets.properties").exists()) {
+    publishMods {
+        String name = project.name == "neoforge" ? "NeoForge" : project.name.capitalize()
+
+        changelog = ""
+        displayName = "${modName} ${modV} ${name} ${mcV}"
+
+        if (project.name == "fabric") {
+            file = project.tasks.named("remapJar").flatMap {
+                it.archiveFile
+            }
+        } else {
+            file = jar.archiveFile
+        }
+
+        type = STABLE
+
+        additionalFiles.from(sourcesJar.archiveFile)
+        modLoaders.add(project.name)
+
+        curseforge {
+            accessToken = findProperty("secretsCurseForgeToken")
+            clientRequired = true
+            projectId = "1084574"
+            serverRequired = true
+
+            javaVersions.add(JavaVersion.toVersion(javaV))
+            minecraftVersions.add(mcV)
+            requires "ohmega"
+        }
+
+        modrinth {
+            accessToken = findProperty("secretsModrinthToken")
+            projectId = "ekPJo5Km"
+            version = modV
+
+            minecraftVersions.add(mcV)
+            requires "ohmega"
+        }
+    }
+}
