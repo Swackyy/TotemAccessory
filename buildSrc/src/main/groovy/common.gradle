@@ -16,14 +16,6 @@ java {
     toolchain.languageVersion.set JavaLanguageVersion.of(javaV)
 }
 
-dependencies {
-    implementation "org.jspecify:jspecify:1.0.0"
-
-    if (project.name != "fabric") {
-        implementation "io.github.swackyy:ohmega-${project.name}:${ohmegaV}-mc${mcV}"
-    }
-}
-
 processResources {
     var replaceProperties = [
             modId          : modId,
@@ -38,6 +30,27 @@ processResources {
     }
 
     exclude "META-INF/accesstransformer.cfg"
+}
+
+repositories {
+    mavenCentral()
+
+    maven {
+        name = "Curse maven"
+        url = "https://cursemaven.com"
+
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+}
+
+dependencies {
+    implementation "org.jspecify:jspecify:1.0.0"
+
+    if (project.name != "fabric") {
+        implementation "io.github.swackyy:ohmega-${project.name}:${ohmegaV}-mc${mcV}"
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

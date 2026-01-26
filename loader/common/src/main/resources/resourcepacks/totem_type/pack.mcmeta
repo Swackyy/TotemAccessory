@@ -8,5 +8,5 @@
       ${packFormatMinV}
     ],
     "max_format": ${packFormatMaxV}
-}
+  }
 }

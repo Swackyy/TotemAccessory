@@ -21,8 +21,6 @@ public class TotemAccessoryEnUsProvider extends FabricLanguageProvider {
         builder.add("dataPack.totem_type.name", "Totem Accessory Type");
         builder.add("dataPack.totem_type.description", "Changes the Totem of Undying to use a dedicated accessory type");
 
-        OhmegaLangHelper helper = new OhmegaLangHelper(builder::add, TotemAccessoryCommon.MODID);
-
-        helper.addType("totem", "Totem");
+        new OhmegaLangHelper(builder::add, TotemAccessoryCommon.MODID).addType("totem", "Totem");
     }
 }

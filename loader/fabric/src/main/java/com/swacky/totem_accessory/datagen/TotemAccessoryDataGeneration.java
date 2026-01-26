@@ -9,7 +9,6 @@ import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
-
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.NonNull;
 
@@ -20,8 +19,8 @@ public class TotemAccessoryDataGeneration implements DataGeneratorEntrypoint {
         FabricDataGenerator.Pack pack = generator.createPack();
 
         pack.addProvider(TotemAccessoryEnUsProvider::new);
-        pack.addProvider((FabricDataGenerator.Pack.Factory<TotemAccessoryTypeProvider>) TotemAccessoryTypeProvider::new);
         pack.addProvider(TotemAccessoryTagProvider::new);
+        pack.addProvider((FabricDataGenerator.Pack.Factory<TotemAccessoryTypeProvider>) TotemAccessoryTypeProvider::new);
 
         generator.createBuiltinResourcePack(TotemAccessoryCommon.PACK_ID).addProvider((output, lookupProvider) ->
                 new FabricTagProvider.ItemTagProvider(output, lookupProvider) {
