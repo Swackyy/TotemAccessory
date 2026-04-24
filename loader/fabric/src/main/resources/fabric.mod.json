@@ -24,7 +24,6 @@
     ]
   },
   "mixins": [
-    "${modId}.mixins.json",
     "${modId}_common.mixins.json"
   ],
   "depends": {

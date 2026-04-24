@@ -21,7 +21,8 @@ public abstract class LivingEntityMixin {
             method = "checkTotemDeathProtection",
             at = @At(
                     value = "RETURN",
-                    ordinal = 1), cancellable = true)
+                    ordinal = 1),
+            cancellable = true)
     public void checkTotemDeathProtection(DamageSource damageSource, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity inst = (LivingEntity) (Object) this;
 

@@ -1,40 +1,46 @@
 plugins {
     id "loader"
-    id "net.minecraftforge.gradle"
-    id "org.spongepowered.mixin" version "0.7.+"
-}
-
-mixin {
-    config "${modId}_common.mixins.json"
+    id "net.minecraftforge.gradle" version "${pluginForgeV}"
 }
 
 minecraft {
     mappings channel: "official", version: mcV
 
-    reobf = false
-    accessTransformer = file "src/main/resources/META-INF/accesstransformer.cfg"
-
-    copyIdeResources.set true
+    accessTransformer = true
 
     runs {
         configureEach {
-            ideaModule = "${rootProject.name}.loader.${project.name}.main"
+            mods {
+                "${modId}" {
+                    source sourceSets.main
+                    source project(":loader:common").sourceSets.main
+                }
+            }
 
-            workingDirectory file("run")
-            property "forge.enabledGameTestNamespaces", "${modId}"
-            property "eventbus.api.strictRuntimeChecks", "true"
+            args "--mixin.config", "${modId}_common.mixins.json"
+            systemProperty "forge.enabledGameTestNamespaces", "${modId}"
+            systemProperty "eventbus.api.strictRuntimeChecks", "true"
+            workingDir.convention layout.projectDirectory.dir("run")
         }
 
-        client {}
+        register("client")
 
-        server {}
+        register("server") {
+            args "--nogui"
+        }
     }
 }
 
-dependencies {
-    minecraft "net.minecraftforge:forge:${mcV}-${loaderForgeV}"
+repositories {
+    mavenCentral()
+    minecraft.mavenizer it
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
 
-    annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${mcV}-${loaderForgeV}")
+
     annotationProcessor "net.minecraftforge:eventbus-validator:7.0-beta.7"
 }
 
@@ -44,11 +50,4 @@ jar {
                 "MixinConfigs": "${modId}_common.mixins.json"
         ])
     }
-}
-
-sourceSets.each {
-    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
-    it.output.resourcesDir = dir
-
-    it.java.destinationDirectory.set dir.get()
 }

@@ -3,10 +3,10 @@
     "description": {
       "translate": "dataPack.${modId}.description"
     },
+    "max_format": ${packFormatMaxV},
     "min_format": [
       ${packFormatMaxV},
       ${packFormatMinV}
-    ],
-    "max_format": ${packFormatMaxV}
+    ]
   }
 }

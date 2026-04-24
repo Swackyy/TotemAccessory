@@ -1,22 +1,15 @@
 plugins {
-    id "fabric-loom"
     id "loader"
+    id "net.fabricmc.fabric-loom-remap" version "${pluginLoomV}"
 }
 
 loom {
-    mods {
-        "${modId}" {
-            sourceSet sourceSets.main
-            sourceSet project(":loader:common").sourceSets.main
-        }
-    }
-
     runs {
         configureEach {
             setConfigName "Fabric ${it.name.capitalize()}"
 
-            runDir = "run"
             ideConfigGenerated = true
+            runDir = "run"
         }
 
         client {
@@ -49,9 +42,6 @@ repositories {
 }
 
 dependencies {
-    commonJava project(path: ":loader:common", configuration: "commonJava")
-    commonResources project(path: ":loader:common", configuration: "commonResources")
-
     minecraft "com.mojang:minecraft:${mcV}"
 
     mappings loom.layered() {
@@ -61,9 +51,9 @@ dependencies {
 
     modImplementation "net.fabricmc:fabric-loader:${loaderFabricV}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${loaderFabricApiV}+${mcV}"
-    modImplementation "com.terraformersmc:modmenu:${loaderFabricModMenuV}"
     modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${loaderFabricForgeConfigApiPortV}"
-    modImplementation "io.github.swackyy:ohmega-${project.name}:${ohmegaV}-mc${mcV}"
+    modImplementation "io.github.swackyy:ohmega-fabric:${ohmegaV}-mc${mcV}"
+    modImplementation "com.terraformersmc:modmenu:${loaderFabricModMenuV}"
 }
 
 fabricApi {
