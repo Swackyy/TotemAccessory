@@ -18,6 +18,7 @@ minecraft {
             }
 
             args "--mixin.config", "${modId}_common.mixins.json"
+            environment "MOD_CLASSES": "{source_roots}"
             systemProperty "forge.enabledGameTestNamespaces", "${modId}"
             systemProperty "eventbus.api.strictRuntimeChecks", "true"
             workingDir.convention layout.projectDirectory.dir("run")

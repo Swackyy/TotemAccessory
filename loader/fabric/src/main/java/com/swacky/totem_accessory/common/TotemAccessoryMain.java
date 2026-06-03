@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 
 @SuppressWarnings("unused")
-public class TotemAccessory implements ModInitializer {
+public class TotemAccessoryMain implements ModInitializer {
     @Override
     public void onInitialize() {
         CommonEvents.bootstrap();

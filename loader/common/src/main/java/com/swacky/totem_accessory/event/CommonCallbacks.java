@@ -1,6 +1,6 @@
 package com.swacky.totem_accessory.event;
 
-import com.swacky.ohmega.api.AccessoryHelper;
+import com.swacky.ohmega.api.common.item.Accessories;
 import com.swacky.totem_accessory.common.TotemAccessoryCommon;
 import com.swacky.totem_accessory.common.accessory.TotemBinding;
 import net.minecraft.core.component.DataComponents;
@@ -13,7 +13,7 @@ public class CommonCallbacks {
             if (item.components().has(DataComponents.DEATH_PROTECTION)) {
                 TotemAccessoryCommon.BOUND_ITEMS.add(item);
 
-                AccessoryHelper.bindAccessory(item, new TotemBinding());
+                Accessories.bind(item, new TotemBinding());
             }
         }
     }

@@ -17,10 +17,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.swacky.${modId}.common.TotemAccessory"
+      "com.swacky.${modId}.common.TotemAccessoryMain"
     ],
     "fabric-datagen": [
-      "com.swacky.${modId}.datagen.TotemAccessoryDataGeneration"
+      "com.swacky.${modId}.datagen.TotemAccessoryDataGenerationMain"
     ]
   },
   "mixins": [
@@ -28,7 +28,7 @@
   ],
   "depends": {
     "fabricloader": "${loaderFabricVRange}",
-    "minecraft": "${mcV}",
+    "minecraft": "~${mcVRangeMin}",
     "java": ">=${javaV}",
     "fabric-api": "*",
     "ohmega": "${loaderFabricOhmegaVRange}"

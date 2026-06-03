@@ -1,6 +1,6 @@
 plugins {
     id "loader"
-    id "net.fabricmc.fabric-loom-remap" version "${pluginLoomV}"
+    id "net.fabricmc.fabric-loom" version "${pluginLoomV}"
 }
 
 loom {
@@ -44,24 +44,15 @@ repositories {
 dependencies {
     minecraft "com.mojang:minecraft:${mcV}"
 
-    mappings loom.layered() {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${mapsMcV}:${mapsV}@zip")
-    }
-
-    modImplementation "net.fabricmc:fabric-loader:${loaderFabricV}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${loaderFabricApiV}+${mcV}"
-    modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${loaderFabricForgeConfigApiPortV}"
-    modImplementation "io.github.swackyy:ohmega-fabric:${ohmegaV}-mc${mcV}"
-    modImplementation "com.terraformersmc:modmenu:${loaderFabricModMenuV}"
+    implementation "net.fabricmc:fabric-loader:${loaderFabricV}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${loaderFabricApiV}+${mcV}"
+    implementation "com.terraformersmc:modmenu:${loaderFabricModMenuV}"
 }
 
 fabricApi {
     configureDataGeneration {
+        client = true
+        modId = project.modId
         outputDirectory = file(project(":loader:common").sourceSets.main.resources.getSourceDirectories().getFiles()[1].getAbsolutePath())
     }
-}
-
-tasks.withType(Jar).configureEach {
-    setDuplicatesStrategy DuplicatesStrategy.EXCLUDE
 }

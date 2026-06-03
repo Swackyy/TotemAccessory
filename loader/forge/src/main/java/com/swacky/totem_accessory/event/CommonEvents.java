@@ -1,7 +1,8 @@
 package com.swacky.totem_accessory.event;
 
+import com.swacky.ohmega.api.common.accessorytype.AccessoryType;
+import com.swacky.ohmega.api.event.AccessoryBindEvent;
 import com.swacky.ohmega.api.event.AccessoryOverrideTypesEvent;
-import com.swacky.ohmega.common.accessorytype.AccessoryType;
 import com.swacky.totem_accessory.common.TotemAccessoryCommon;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -12,7 +13,6 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.AddPackFindersEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
@@ -31,8 +31,8 @@ public class CommonEvents {
                                 Component.translatable("dataPack.totem_type.name"),
                                 PackSource.FEATURE,
                                 Optional.empty()),
-                        new PathPackResources.PathResourcesSupplier(
-                                ModList.get().getModFileById(TotemAccessoryCommon.MODID).getFile().findResource("resourcepacks/totem_type")),
+                        new PathPackResources.PathResourcesSupplier(ModList.getModFileById(TotemAccessoryCommon.MODID)
+                                .getFile().findResource("resourcepacks/totem_type")),
                         PackType.SERVER_DATA,
                         new PackSelectionConfig(false, Pack.Position.TOP, false));
 
@@ -44,14 +44,14 @@ public class CommonEvents {
     }
 
     @SubscribeEvent
-    public static void onOverrideAccessoryTypes(AccessoryOverrideTypesEvent event) {
-        for (Item item : TotemAccessoryCommon.BOUND_ITEMS) {
-            event.overrides.put(item, AccessoryType.UTILITY.get());
-        }
+    public static void onBindAccessories(AccessoryBindEvent event) {
+        CommonCallbacks.bindTotems();
     }
 
     @SubscribeEvent
-    public static void onServerStart(ServerStartedEvent event) {
-        CommonCallbacks.bindTotems();
+    public static void onOverrideAccessoryTypes(AccessoryOverrideTypesEvent event) {
+        for (Item item : TotemAccessoryCommon.BOUND_ITEMS) {
+            event.add(item, AccessoryType.UTILITY.get(), false);
+        }
     }
 }
