@@ -27,7 +27,7 @@ public class TotemAccessoryDataGeneration implements DataGeneratorEntrypoint {
                     @SuppressWarnings("deprecation")
                     @Override
                     protected void addTags(HolderLookup.@NonNull Provider lookupProvider) {
-                        builder(OhmegaTags.get(TotemAccessoryCommon.id("totem"))).add(Items.TOTEM_OF_UNDYING.builtInRegistryHolder().key());
+                        tag(OhmegaTags.get(TotemAccessoryCommon.id("totem"))).add(Items.TOTEM_OF_UNDYING.builtInRegistryHolder().key());
                     }
                 }
         );

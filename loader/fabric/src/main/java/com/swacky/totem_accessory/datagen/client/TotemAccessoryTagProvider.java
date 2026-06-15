@@ -18,6 +18,6 @@ public class TotemAccessoryTagProvider extends FabricTagProvider.ItemTagProvider
     @SuppressWarnings("deprecation")
     @Override
     protected void addTags(HolderLookup.@NonNull Provider lookupProvider) {
-        builder(OhmegaTags.get(AccessoryType.UTILITY_ID)).add(Items.TOTEM_OF_UNDYING.builtInRegistryHolder().key());
+        tag(OhmegaTags.get(AccessoryType.UTILITY_ID)).add(Items.TOTEM_OF_UNDYING.builtInRegistryHolder().key());
     }
 }

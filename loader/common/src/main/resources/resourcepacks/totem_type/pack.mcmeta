@@ -3,10 +3,6 @@
     "description": {
       "translate": "dataPack.totem_type.description"
     },
-    "min_format": [
-      ${packFormatMaxV},
-      ${packFormatMinV}
-    ],
-    "max_format": ${packFormatMaxV}
+    "pack_format": ${packFormatV}
   }
 }

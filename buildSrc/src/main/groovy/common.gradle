@@ -24,9 +24,8 @@ java {
 
 processResources {
     var replaceProperties = [
-            modId          : modId,
-            packFormatMinV : packFormatMinV,
-            packFormatMaxV : packFormatMaxV
+            modId       : modId,
+            packFormatV : packFormatV
     ]
 
     inputs.properties replaceProperties
@@ -49,6 +48,8 @@ dependencies {
     if (project.name != "fabric") {
         implementation "io.github.swackyy:ohmega-${project.name}:${ohmegaV}-mc${mcV}"
     }
+
+    implementation "org.jspecify:jspecify:1.0.0"
 }
 
 tasks.withType(JavaCompile).configureEach {
